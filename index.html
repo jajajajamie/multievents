@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运动员主导商业赛事分析 (2021-2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FFFFFF;
+        }
+        .card {
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 1.25rem; /* 20px */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        .highlight-gradient-purple { background: linear-gradient(135deg, rgba(168, 85, 247, 0), rgba(168, 85, 247, 0.05)); }
+        .highlight-gradient-blue { background: linear-gradient(135deg, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.05)); }
+        .highlight-gradient-green { background: linear-gradient(135deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.05)); }
+        .highlight-gradient-orange { background: linear-gradient(135deg, rgba(249, 115, 22, 0), rgba(249, 115, 22, 0.05)); }
+        .highlight-gradient-red { background: linear-gradient(135deg, rgba(239, 68, 68, 0), rgba(239, 68, 68, 0.05)); }
+        .highlight-gradient-cyan { background: linear-gradient(135deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.05)); }
+        .highlight-gradient-pink { background: linear-gradient(135deg, rgba(236, 72, 153, 0), rgba(236, 72, 153, 0.05)); }
+        .highlight-gradient-indigo { background: linear-gradient(135deg, rgba(99, 102, 241, 0), rgba(99, 102, 241, 0.05)); }
+        .highlight-gradient-yellow { background: linear-gradient(135deg, rgba(234, 179, 8, 0), rgba(234, 179, 8, 0.05)); }
+        .highlight-gradient-teal { background: linear-gradient(135deg, rgba(20, 184, 166, 0), rgba(20, 184, 166, 0.05)); }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+            
+            <!-- 主标题卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative z-10">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 tracking-tight">运动员主导商业赛事</h1>
+                    <p class="text-xl md:text-2xl text-gray-500 mt-2">过去五年 (2021-2026) 国际体育商业新趋势</p>
+                    <div class="mt-8 flex items-center justify-center space-x-8 text-sm text-gray-400">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-calendar-days"></i><span>2021-2026</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-globe"></i><span>国际赛事</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-users"></i><span>运动员拥有</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 田径项目 -->
+            <div class="card md:col-span-2 md:row-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-person-running text-2xl text-blue-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">田径项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="font-bold text-blue-800">Mondo Classic</p>
+                            <p>阿尔芒·杜普兰蒂斯创立，将撑杆跳与音乐结合的庆典式赛事。</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="font-bold text-blue-800">Grand Slam Track</p>
+                            <p>迈克尔·约翰逊创立，奖金池1250万美元，但因资金问题申请破产。</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="font-bold text-blue-800">Athlos女子田径联赛</p>
+                            <p>亚历克西斯·奥哈尼安创立，沙卡里·理查德森等奥运冠军担任股东。</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="font-bold text-blue-800">Nitro Athletics</p>
+                            <p>尤塞恩·博尔特主导，创新的基于积分的团队竞赛模式。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 攀岩项目 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-person-climbing text-2xl text-green-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">攀岩项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="font-bold text-green-800">Climbing Pro League</p>
+                            <p>2026年创立，采用head-to-head直接对抗形式，16名精英攀岩者同场竞技。</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="font-bold text-green-800">Team Boulder Arena</p>
+                            <p>融合专业和业余选手的团队比赛，采用"突然死亡"规则，始祖鸟作为首席合作伙伴。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 高尔夫项目 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-orange"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-golf-ball text-2xl text-orange-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">高尔夫项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-orange-50 p-3 rounded-lg">
+                            <p class="font-bold text-orange-800">TGL (明天高尔夫联赛)</p>
+                            <p>泰格·伍兹与罗里·麦克罗伊联合创立，室内高科技高尔夫联赛，总奖金池2100万美元。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 篮球项目 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-red"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-basketball text-2xl text-red-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">篮球项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-red-50 p-3 rounded-lg">
+                            <p class="font-bold text-red-800">Unrivaled篮球联赛</p>
+                            <p>以运动员为中心和球员拥有的1对1锦标赛，纳菲萨·科利尔获得首届冠军。</p>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-lg">
+                            <p class="font-bold text-red-800">Athletes Unlimited</p>
+                            <p>由运动员驱动，运动员代表进入董事会，分享公司长期利润。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 单板滑雪和自由式滑雪 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-cyan"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-snowflake text-2xl text-cyan-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">滑雪项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-cyan-50 p-3 rounded-lg">
+                            <p class="font-bold text-cyan-800">The Snow League (雪盟)</p>
+                            <p>肖恩·怀特创立，全球首个职业单板与自由式滑雪联赛，总奖金100万美元，谷爱凌在崇礼站夺冠。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 足球项目 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-pink"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-futbol text-2xl text-pink-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">足球项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-pink-50 p-3 rounded-lg">
+                            <p class="font-bold text-pink-800">King's League (国王联赛)</p>
+                            <p>杰拉德·皮克创立的七人制足球赛事，获得6300万美元投资，85%观众年龄在34岁以下，从第一天起就实现盈利。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 网球项目 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-indigo"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-table-tennis text-2xl text-indigo-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">网球项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-indigo-50 p-3 rounded-lg">
+                            <p class="font-bold text-indigo-800">Laver Cup (拉沃尔杯)</p>
+                            <p>罗杰·费德勒创立的年度网球团体赛事，欧洲队对阵世界队，欧洲队获得5次冠军。</p>
+                        </div>
+                        <div class="bg-indigo-50 p-3 rounded-lg">
+                            <p class="font-bold text-indigo-800">Match for Africa</p>
+                            <p>费德勒组织的慈善表演赛，2020年开普敦站吸引51,954名观众，创网球观众纪录。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 体操项目 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-yellow"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-child-reaching text-2xl text-yellow-500"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">体操项目</h2>
+                    </div>
+                    <div class="mt-4 space-y-4 text-sm text-gray-600 flex-grow">
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <p class="font-bold text-yellow-800">Gold Over America Tour</p>
+                            <p>西蒙·拜尔斯主导的体操主题巡回表演赛，融合体育和娱乐元素，2024年巡演加入男子体操运动员。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 赛事奖金对比图表 -->
+            <div class="card md:col-span-2 p-6 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-teal"></div>
+                <div class="relative z-10 flex-grow flex flex-col">
+                    <h2 class="text-xl font-bold text-gray-800">主要赛事奖金池对比</h2>
+                    <p class="text-sm text-gray-500">单位：百万美元</p>
+                    <div class="flex-grow mt-4 h-64">
+                        <canvas id="prizeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 关键数据卡片 -->
+            <div class="card p-6 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative z-10">
+                    <p class="text-6xl font-bold text-purple-600">9+</p>
+                    <p class="text-gray-600 mt-2">主要运动项目</p>
+                </div>
+            </div>
+
+            <div class="card p-6 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative z-10">
+                    <p class="text-6xl font-bold text-blue-600">15+</p>
+                    <p class="text-gray-600 mt-2">代表性赛事</p>
+                </div>
+            </div>
+
+            <div class="card p-6 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative z-10">
+                    <p class="text-6xl font-bold text-green-600">51K+</p>
+                    <p class="text-gray-600 mt-2">单场最高观众</p>
+                </div>
+            </div>
+
+            <div class="card p-6 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-orange"></div>
+                <div class="relative z-10">
+                    <p class="text-6xl font-bold text-orange-600">85%</p>
+                    <p class="text-gray-600 mt-2">年轻观众比例</p>
+                </div>
+            </div>
+
+            <!-- 总结卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-gray-100"></div>
+                <div class="relative z-10 flex-grow">
+                    <h2 class="text-2xl font-bold text-gray-800">总结：运动员主导商业赛事的五大特点</h2>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <i class="fa-solid fa-cubes text-2xl text-gray-500 mb-2"></i>
+                            <h3 class="font-bold text-gray-800">项目多样性</h3>
+                            <p class="text-sm text-gray-600 mt-1">从传统田径到新兴攀岩，覆盖几乎所有夏季运动项目。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <i class="fa-solid fa-lightbulb text-2xl text-gray-500 mb-2"></i>
+                            <h3 class="font-bold text-gray-800">形式创新性</h3>
+                            <p class="text-sm text-gray-600 mt-1">采用刺激、快节奏、适合媒体传播的比赛形式。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <i class="fa-solid fa-sack-dollar text-2xl text-gray-500 mb-2"></i>
+                            <h3 class="font-bold text-gray-800">商业成功性</h3>
+                            <p class="text-sm text-gray-600 mt-1">许多赛事实现快速盈利，如King's League从第一天起就盈利。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <i class="fa-solid fa-users-gear text-2xl text-gray-500 mb-2"></i>
+                            <h3 class="font-bold text-gray-800">运动员赋权</h3>
+                            <p class="text-sm text-gray-600 mt-1">运动员在赛事创立、运营、收益分配等方面拥有话语权。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <i class="fa-solid fa-earth-americas text-2xl text-gray-500 mb-2"></i>
+                            <h3 class="font-bold text-gray-800">全球化扩张</h3>
+                            <p class="text-sm text-gray-600 mt-1">成功赛事快速向全球扩张，如King's League两年内扩展多国。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script>
+    // 赛事奖金对比图表
+    const ctx = document.getElementById('prizeChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['TGL', 'Grand Slam Track', 'The Snow League', 'Laver Cup', 'Unrivaled'],
+            datasets: [{
+                label: '奖金池 (百万美元)',
+                data: [21, 12.5, 1, 2, 0.3],
+                backgroundColor: [
+                    'rgba(249, 115, 22, 0.6)', // orange
+                    'rgba(59, 130, 246, 0.6)', // blue
+                    'rgba(6, 182, 212, 0.6)', // cyan
+                    'rgba(99, 102, 241, 0.6)', // indigo
+                    'rgba(239, 68, 68, 0.6)'  // red
+                ],
+                borderColor: [
+                    'rgba(249, 115, 22, 1)',
+                    'rgba(59, 130, 246, 1)',
+                    'rgba(6, 182, 212, 1)',
+                    'rgba(99, 102, 241, 1)',
+                    'rgba(239, 68, 68, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+</script>
+</html>
